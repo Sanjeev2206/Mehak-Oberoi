@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Clear section fragments before layout so mobile visitors start at the hero without a scroll jump.
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  </script>
   <meta name="theme-color" content="#171312">
   <meta name="description" content="Mehak Oberoi is a certified luxury makeup artist based in Delhi. Discover bridal, engagement, party and editorial makeup services. Book your appointment on WhatsApp.">
   <meta property="og:title" content="Mehak Oberoi | Makeup Artist & Beauty Expert">
@@ -27,7 +34,7 @@
     footer{background:#171312;color:#d7c8bf;padding:33px 7vw;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}footer .foot-brand{font:20px var(--serif);letter-spacing:0;text-transform:none}.social{display:flex;gap:20px}
     .social-float{position:fixed;z-index:30;right:24px;bottom:24px;display:flex;align-items:center;gap:6px;padding:7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(35,27,25,.92);box-shadow:0 12px 38px rgba(0,0,0,.24);backdrop-filter:blur(16px)}.social-float a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 17px;border-radius:999px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.035em;transition:background .2s,transform .2s}.social-float a:hover{transform:translateY(-2px)}.social-float .float-wa{background:#247b52}.social-float .float-wa:hover{background:#1d6845}.social-float .float-ig{background:rgba(255,255,255,.09)}.social-float .float-ig:hover{background:rgba(255,255,255,.18)}.social-float svg{width:17px;height:17px;flex:0 0 17px}.social-float .float-wa svg{fill:currentColor;stroke:none}.social-float .float-ig svg{fill:none;stroke:currentColor;stroke-width:1.9}.social-float .float-ig{background:linear-gradient(135deg,rgba(131,58,180,.28),rgba(225,48,108,.24),rgba(252,175,69,.22))}@media(max-width:420px){.social-float{right:50%;transform:translateX(50%);bottom:14px;max-width:calc(100vw - 24px)}.social-float a{padding:0 14px;min-height:42px;font-size:10px}}
     .mobile-nav{display:none}
-    @media(max-width:800px){
+    @media(max-width:800px){html{scroll-behavior:auto}.video-frame{touch-action:pan-y}
       .nav{top:42px;padding:15px 6vw;min-height:64px;background:linear-gradient(180deg,rgba(20,14,13,.5),transparent)}
       .brand{font-size:17px;letter-spacing:.08em}
       .navlinks{display:none}
@@ -173,7 +180,7 @@
       <div class="video-grid">
         <article class="video-card">
           <div class="video-shell">
-            <video class="video-frame" playsinline preload="auto" aria-label="Bridal reveal video"><source src="bridal-story-01.mp4" type="video/mp4"></video>
+            <video class="video-frame" playsinline preload="none" aria-label="Bridal reveal video"><source src="bridal-story-01.mp4" type="video/mp4"></video>
             <button class="video-play" type="button" aria-label="Play bridal reveal">▶</button>
             <div class="video-controls"><button class="video-control video-toggle" type="button" aria-label="Play or pause">▶</button><input class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress"><span class="video-time">0:00 / 0:00</span><button class="video-control video-mute" type="button" aria-label="Mute or unmute">♪</button><button class="video-control video-fullscreen" type="button" aria-label="Fullscreen">⛶</button></div>
           </div>
@@ -181,7 +188,7 @@
         </article>
         <article class="video-card">
           <div class="video-shell">
-            <video class="video-frame" playsinline preload="auto" aria-label="Behind the bridal look"><source src="bridal-story-02.mp4" type="video/mp4"></video>
+            <video class="video-frame" playsinline preload="none" aria-label="Behind the bridal look"><source src="bridal-story-02.mp4" type="video/mp4"></video>
             <button class="video-play" type="button" aria-label="Play behind the look">▶</button>
             <div class="video-controls"><button class="video-control video-toggle" type="button" aria-label="Play or pause">▶</button><input class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress"><span class="video-time">0:00 / 0:00</span><button class="video-control video-mute" type="button" aria-label="Mute or unmute">♪</button><button class="video-control video-fullscreen" type="button" aria-label="Fullscreen">⛶</button></div>
           </div>
@@ -189,7 +196,7 @@
         </article>
         <article class="video-card">
           <div class="video-shell">
-            <video class="video-frame" playsinline preload="auto" aria-label="Bridal transformation video"><source src="bridal-story-03.mp4" type="video/mp4"></video>
+            <video class="video-frame" playsinline preload="none" aria-label="Bridal transformation video"><source src="bridal-story-03.mp4" type="video/mp4"></video>
             <button class="video-play" type="button" aria-label="Play bridal transformation">▶</button>
             <div class="video-controls"><button class="video-control video-toggle" type="button" aria-label="Play or pause">▶</button><input class="video-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress"><span class="video-time">0:00 / 0:00</span><button class="video-control video-mute" type="button" aria-label="Mute or unmute">♪</button><button class="video-control video-fullscreen" type="button" aria-label="Fullscreen">⛶</button></div>
           </div>
@@ -230,24 +237,6 @@
       Instagram <span aria-hidden="true">↗</span>
     </a>
   </div>
-  <script>
-    // On mobile, always open the site at the hero rather than a previously visited section.
-    if (window.matchMedia('(max-width: 800px)').matches) {
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      const openAtHero = () => {
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-        window.scrollTo(0, 0);
-      };
-      window.addEventListener('pageshow', openAtHero);
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', openAtHero, { once: true });
-      } else {
-        openAtHero();
-      }
-    }
-  </script>
   <script>
     const mobileMenuButton = document.querySelector('.menu');
     const mobileMenu = document.querySelector('.mobile-nav');

@@ -220,6 +220,24 @@
     </a>
   </div>
   <script>
+    // On mobile, always open the site at the hero rather than a previously visited section.
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const openAtHero = () => {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+      };
+      window.addEventListener('pageshow', openAtHero);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', openAtHero, { once: true });
+      } else {
+        openAtHero();
+      }
+    }
+  </script>
+  <script>
     const mobileMenuButton = document.querySelector('.menu');
     const mobileMenu = document.querySelector('.mobile-nav');
     if (mobileMenuButton && mobileMenu) {

@@ -87,6 +87,13 @@
       .work-grid,.video-grid{grid-template-columns:1fr;max-width:380px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    .service-feature{position:relative;margin:54px 0 0;min-height:340px;overflow:hidden;background:#302522}
+    .service-feature img{display:block;width:100%;height:340px;object-fit:cover;object-position:center 42%;opacity:.86}
+    .service-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,16,15,.62),rgba(22,16,15,.04) 75%),linear-gradient(0deg,rgba(22,16,15,.32),transparent 55%);pointer-events:none}
+    .service-feature figcaption{position:absolute;z-index:1;left:5%;bottom:34px;display:flex;flex-direction:column;gap:10px;color:#fff;max-width:460px}
+    .service-feature figcaption span{font-size:9px;letter-spacing:.22em;color:#e5b9ae}
+    .service-feature figcaption strong{font-family:Georgia,serif;font-size:clamp(25px,3.4vw,42px);font-weight:400;line-height:1.1}
+    @media(max-width:800px){.service-feature{margin-top:28px;min-height:250px}.service-feature img{height:250px;object-position:55% center}.service-feature figcaption{left:7%;bottom:23px;right:7%}.service-feature figcaption strong{font-size:27px}}
   </style>
 </head>
 <body>
@@ -123,6 +130,10 @@
         <article class="service"><span class="service-no">03</span><h3>Party & Occasion</h3><p>Modern glam for celebrations, festivities and special evenings.</p></article>
         <article class="service"><span class="service-no">04</span><h3>Editorial & Events</h3><p>Expressive makeup styling for shoots, fashion and event appearances.</p></article>
       </div>
+      <figure class="service-feature">
+        <img src="https://images.unsplash.com/photo-1743779622035-c52b3d5267ce?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=2200" alt="A makeup artist carefully applying makeup to an Indian bride before her wedding" loading="lazy" decoding="async">
+        <figcaption><span>THE ART OF THE FINISH</span><strong>Every detail, thoughtfully considered.</strong></figcaption>
+      </figure>
     </section>
     <section class="portfolio" id="portfolio">
       <div class="section-head"><div class="section-kicker">The portfolio</div><h2>Her work. <em>Her artistry.</em></h2><p>A selection of makeup looks and moments from Mehak's Instagram portfolio. Open any feature to see the original post or reel.</p></div>
